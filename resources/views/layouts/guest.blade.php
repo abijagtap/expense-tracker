@@ -33,4 +33,5 @@
         </div>
     </main>
 </div>
+@include('partials.password-toggle')
 </body></html>
