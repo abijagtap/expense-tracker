@@ -24,9 +24,9 @@ class ExpenseController extends Controller
         if ($request->filled('from')) $query->whereDate('expense_date', '>=', $request->from);
         if ($request->filled('to')) $query->whereDate('expense_date', '<=', $request->to);
 
+        $filteredTotal = (clone $query)->sum('price');
         $expenses = $query->paginate(10)->withQueryString();
         $categories = Auth::user()->expenses()->whereNotNull('category')->where('category', '<>', '')->distinct()->orderBy('category')->pluck('category');
-        $filteredTotal = (clone $query)->sum('price');
 
         return view('expenses.index', compact('expenses', 'categories', 'filteredTotal'));
     }
@@ -38,7 +38,7 @@ class ExpenseController extends Controller
         $data = $this->validated($request);
         $data['user_id'] = Auth::id();
         Expense::create($data);
-        return redirect()->route('expenses.index')->with('success', 'Expense added successfully.');
+        return redirect()->route('expenses.index')->with('success', __('Expense added successfully.'));
     }
 
     public function edit(Expense $expense)
@@ -51,14 +51,14 @@ class ExpenseController extends Controller
     {
         $this->authorizeExpense($expense);
         $expense->update($this->validated($request));
-        return redirect()->route('expenses.index')->with('success', 'Expense updated successfully.');
+        return redirect()->route('expenses.index')->with('success', __('Expense updated successfully.'));
     }
 
     public function destroy(Expense $expense)
     {
         $this->authorizeExpense($expense);
         $expense->delete();
-        return redirect()->route('expenses.index')->with('success', 'Expense deleted.');
+        return redirect()->route('expenses.index')->with('success', __('Expense deleted.'));
     }
 
     private function validated(Request $request): array

@@ -17,12 +17,12 @@
                 <path class="slash" d="M3 3L21 21"/>
             </svg>`;
         const slash = button.querySelector('.slash');
-        const label = input.name.replaceAll('_', ' ');
+
 
         function setVisible(visible) {
             input.type = visible ? 'text' : 'password';
             slash.style.display = visible ? '' : 'none';
-            button.setAttribute('aria-label', (visible ? 'Hide ' : 'Show ') + label);
+            button.setAttribute('aria-label', visible ? @js(__('Hide password')) : @js(__('Show password')));
         }
 
         setVisible(false);

@@ -10,6 +10,14 @@ use App\Http\Controllers\ResetPasswordController;
 
 Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
 
+Route::post('/language', function (\Illuminate\Http\Request $request) {
+    $language = $request->validate(['language' => 'required|in:en,mr'])['language'];
+
+    cookie()->queue(cookie()->forever('expense_language', $language));
+
+    return back();
+})->name('language');
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1');

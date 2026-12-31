@@ -25,7 +25,7 @@ class ResetPasswordController extends Controller
         });
 
         return $status === Password::PASSWORD_RESET
-            ? redirect()->route('login')->with('success', 'Your password has been reset. You can now sign in.')
+            ? redirect()->route('login')->with('success', __('Your password has been reset. You can now sign in.'))
             : back()->withInput($request->only('email'))->withErrors(['email' => __($status)]);
     }
 }

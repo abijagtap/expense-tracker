@@ -22,11 +22,11 @@ class AuthController extends Controller
         ]);
 
         if (!Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']], $request->boolean('remember'))) {
-            return back()->withInput($request->only('email'))->withErrors(['email' => 'The email or password is incorrect.']);
+            return back()->withInput($request->only('email'))->withErrors(['email' => __('The email or password is incorrect.')]);
         }
 
         $request->session()->regenerate();
-        return redirect()->intended(route('dashboard'))->with('success', 'Welcome back, '.Auth::user()->name.'!');
+        return redirect()->intended(route('dashboard'))->with('success', __('Welcome back, :name!', ['name' => Auth::user()->name]));
     }
 
     public function register(Request $request)
@@ -43,7 +43,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard')->with('success', 'Your account has been created successfully.');
+        return redirect()->route('dashboard')->with('success', __('Your account has been created successfully.'));
     }
 
     public function logout(Request $request)
@@ -51,6 +51,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login')->with('success', 'You have been logged out.');
+        return redirect()->route('login')->with('success', __('You have been logged out.'));
     }
 }

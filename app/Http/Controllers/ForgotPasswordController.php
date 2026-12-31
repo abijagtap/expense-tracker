@@ -15,7 +15,7 @@ class ForgotPasswordController extends Controller
         $status = Password::sendResetLink($request->only('email'));
 
         return $status === Password::RESET_LINK_SENT
-            ? back()->with('success', 'Password reset link sent. Check your email. If MAIL_MAILER=log, check storage/logs/laravel.log.')
+            ? back()->with('success', __('Password reset link sent. Check your email. If MAIL_MAILER=log, check storage/logs/laravel.log.'))
             : back()->withInput()->withErrors(['email' => __($status)]);
     }
 }

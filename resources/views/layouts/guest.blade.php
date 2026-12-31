@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Welcome') · ExpenseFlow</title>
@@ -14,18 +14,19 @@
         <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl"></div><div class="absolute -bottom-28 -left-20 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl"></div>
         <div class="relative max-w-xl">
             <div class="brand flex items-center gap-3 mb-16"><span class="h-11 w-11 rounded-2xl bg-white text-slate-950 grid place-items-center font-bold text-xl">₹</span><span class="text-xl font-bold">Expense<span class="text-indigo-300">Flow</span></span></div>
-            <p class="text-indigo-300 font-bold uppercase tracking-[.25em] text-xs mb-5">Personal finance, simplified</p>
-            <h1 class="text-5xl xl:text-6xl font-bold leading-[1.02] tracking-tight">Know where your money goes.</h1>
-            <p class="mt-7 text-lg text-slate-300 leading-8 max-w-lg">Track everyday spending, understand your habits, and keep your personal finances beautifully organized.</p>
+            <p class="text-indigo-300 font-bold uppercase tracking-[.25em] text-xs mb-5">{{ __('Personal finance, simplified') }}</p>
+            <h1 class="text-5xl xl:text-6xl font-bold leading-[1.02] tracking-tight">{{ __('Know where your money goes.') }}</h1>
+            <p class="mt-7 text-lg text-slate-300 leading-8 max-w-lg">{{ __('Track everyday spending, understand your habits, and keep your personal finances beautifully organized.') }}</p>
             <div class="mt-12 grid grid-cols-3 gap-3">
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-2xl font-bold">01</p><p class="text-xs text-slate-400 mt-1">Add expenses</p></div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-2xl font-bold">02</p><p class="text-xs text-slate-400 mt-1">Track totals</p></div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-2xl font-bold">03</p><p class="text-xs text-slate-400 mt-1">Stay in control</p></div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-2xl font-bold">01</p><p class="text-xs text-slate-400 mt-1">{{ __('Add expenses') }}</p></div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-2xl font-bold">02</p><p class="text-xs text-slate-400 mt-1">{{ __('Track totals') }}</p></div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="text-2xl font-bold">03</p><p class="text-xs text-slate-400 mt-1">{{ __('Stay in control') }}</p></div>
             </div>
         </div>
     </section>
     <main class="flex items-center justify-center p-5 sm:p-8">
         <div class="w-full max-w-md">
+            <div class="flex justify-end mb-4">@include('partials.language')</div>
             <div class="lg:hidden text-center mb-8"><a href="{{ route('login') }}" class="brand text-2xl font-bold">Expense<span class="text-indigo-600">Flow</span></a></div>
             @if(session('success'))<div class="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-4 py-3 text-sm font-medium">{{ session('success') }}</div>@endif
             @if($errors->any())<div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 text-rose-800 px-4 py-3 text-sm"><ul class="list-disc pl-5 space-y-1">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif

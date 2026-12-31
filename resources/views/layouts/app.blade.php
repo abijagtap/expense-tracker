@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,6 +33,7 @@
                 <span class="h-10 w-10 rounded-2xl bg-slate-900 text-white grid place-items-center shadow-lg shadow-slate-900/15">₹</span>
                 <span class="text-xl font-bold tracking-tight">Expense<span class="text-indigo-600">Flow</span></span>
             </a>
+            <div class="mb-4 px-3">@include('partials.language')</div>
             <nav class="space-y-1.5">
                 @php
                     $nav = [
@@ -47,7 +48,7 @@
                     <a href="{{ route($route) }}"
                     class="flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition {{ request()->routeIs($route) ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/10' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
                         @include('partials.icon', ['name' => $icon, 'class' => 'w-5 h-5'])
-                        {{ $label }}
+                        {{ __($label) }}
                     </a>
                 @endforeach
 
@@ -60,7 +61,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/>
                             </svg>
-                            Logout
+                            {{ __('Logout') }}
                         </button>
                     </form>
                 </div>
@@ -69,7 +70,7 @@
             <div class="mt-auto">
                 <div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white p-5 overflow-hidden relative">
                     <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/10"></div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-white/70">Signed in as</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-white/70">{{ __('Signed in as') }}</p>
                     <p class="font-semibold mt-1 truncate">{{ auth()->user()->name }}</p>
                     <p class="text-xs text-white/70 truncate mt-0.5">{{ auth()->user()->email }}</p>
                 </div>
@@ -77,11 +78,11 @@
         </aside>
 
         <main class="flex-1 min-w-0">
-            <header class="lg:hidden sticky top-0 z-40 glass border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
+            <header class="lg:hidden sticky top-0 z-40 glass border-b border-slate-200/80 px-3 py-3 flex flex-wrap gap-2 items-center justify-between">
                 <a href="{{ route('dashboard') }}" class="brand font-bold text-lg">Expense<span class="text-indigo-600">Flow</span></a>
-                <div class="flex items-center gap-2">
-                    <a href="{{ route('profile.edit') }}" class="h-9 w-9 rounded-xl bg-slate-100 grid place-items-center text-slate-600">{{ strtoupper(substr(auth()->user()->name,0,1)) }}</a>
-                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="h-9 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold">Logout</button></form>
+                <div class="flex items-center gap-2"> @include('partials.language')
+                    <a href="{{ route('profile.edit') }}" class="h-9 w-9 rounded-xl bg-slate-100 grid place-items-center text-slate-600">{{ mb_strtoupper(mb_substr(auth()->user()->name,0,1)) }}</a>
+                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="h-9 px-3 rounded-xl bg-slate-900 text-white text-xs font-bold">{{ __('Logout') }}</button></form>
                 </div>
             </header>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-7 lg:py-10">
@@ -93,7 +94,7 @@
                 @endif
                 @if($errors->any())
                     <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 text-rose-800 px-4 py-3 text-sm">
-                        <div class="font-bold mb-1">Please check the following:</div>
+                        <div class="font-bold mb-1">{{ __('Please check the following:') }}</div>
                         <ul class="list-disc pl-5 space-y-0.5">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
                     </div>
                 @endif

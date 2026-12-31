@@ -21,7 +21,7 @@ class ProfileController extends Controller
             'gender' => ['required', 'in:male,female,other'],
         ]);
         $user->update($data);
-        return back()->with('success', 'Profile updated successfully.');
+        return back()->with('success', __('Profile updated successfully.'));
     }
 
     public function password(Request $request)
@@ -31,6 +31,6 @@ class ProfileController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
         Auth::user()->update(['password' => $data['password']]);
-        return back()->with('success', 'Password changed successfully.');
+        return back()->with('success', __('Password changed successfully.'));
     }
 }
