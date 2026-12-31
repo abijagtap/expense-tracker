@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('partials.pwa')
     <title>@yield('title', 'ExpenseFlow') · ExpenseFlow</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -77,7 +78,7 @@
             </div>
         </aside>
 
-        <main class="flex-1 min-w-0">
+        <main class="flex-1 min-w-0 pb-24 lg:pb-0">
             <header class="lg:hidden sticky top-0 z-40 glass border-b border-slate-200/80 px-3 py-3 flex flex-wrap gap-2 items-center justify-between">
                 <a href="{{ route('dashboard') }}" class="brand font-bold text-lg">Expense<span class="text-indigo-600">Flow</span></a>
                 <div class="flex items-center gap-2"> @include('partials.language')
@@ -86,6 +87,7 @@
                 </div>
             </header>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-7 lg:py-10">
+                @include('partials.install')
                 @if(session('success'))
                     <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-4 py-3 flex gap-3 items-start text-sm font-medium">
                         @include('partials.icon', ['name' => 'check', 'class' => 'w-5 h-5 shrink-0 mt-0.5'])
@@ -100,6 +102,16 @@
                 @endif
                 @yield('content')
             </div>
+            <nav class="lg:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 bg-white border-t border-slate-200 shadow-soft"
+                 style="padding-bottom:env(safe-area-inset-bottom)">
+                @foreach($nav as [$route, $label, $icon])
+                    <a href="{{ route($route) }}" @if(request()->routeIs($route)) aria-current="page" @endif
+                       class="flex flex-col items-center gap-1 py-3 text-center text-xs font-bold {{ request()->routeIs($route) ? 'text-indigo-700 bg-indigo-50' : 'text-slate-600' }}">
+                        @include('partials.icon', ['name' => $icon])
+                        {{ __($label) }}
+                    </a>
+                @endforeach
+            </nav>
         </main>
     </div>
 @include('partials.password-toggle')

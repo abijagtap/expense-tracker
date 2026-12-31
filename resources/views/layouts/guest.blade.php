@@ -2,6 +2,7 @@
 <html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @include('partials.pwa')
     <title>@yield('title', 'Welcome') · ExpenseFlow</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +29,7 @@
         <div class="w-full max-w-md">
             <div class="flex justify-end mb-4">@include('partials.language')</div>
             <div class="lg:hidden text-center mb-8"><a href="{{ route('login') }}" class="brand text-2xl font-bold">Expense<span class="text-indigo-600">Flow</span></a></div>
+            @include('partials.install')
             @if(session('success'))<div class="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-4 py-3 text-sm font-medium">{{ session('success') }}</div>@endif
             @if($errors->any())<div class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 text-rose-800 px-4 py-3 text-sm"><ul class="list-disc pl-5 space-y-1">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
             @yield('content')

@@ -1,4 +1,6 @@
 {
+    "Install app": "ॲप इन्स्टॉल करा",
+    "On Android, open this site in Chrome and tap ⋮ → Add to Home screen → Install. If already installed, open ExpenseFlow from your apps.": "Android वर ही साइट Chrome मध्ये उघडा. ⋮ → होम स्क्रीनवर जोडा → इन्स्टॉल करा हे पर्याय निवडा. ॲप आधीच इन्स्टॉल केले असल्यास ॲपच्या यादीतून ExpenseFlow उघडा.",
     "Dashboard": "आढावा",
     "Expenses": "खर्च",
     "Add Expense": "खर्च नोंदवा",
