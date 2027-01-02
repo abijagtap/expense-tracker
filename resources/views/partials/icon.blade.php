@@ -1,6 +1,8 @@
 @php $class = $class ?? 'w-5 h-5'; @endphp
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="{{ $class }}">
 @if($name === 'grid')<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75h6.5v6.5h-6.5zM13.75 3.75h6.5v6.5h-6.5zM3.75 13.75h6.5v6.5h-6.5zM13.75 13.75h6.5v6.5h-6.5z"/>
+@elseif($name === 'income')<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+@elseif($name === 'balance')<path stroke-linejoin="round" d="M3 7V5l15-2v4M3 7h18v14H3zM21 12h-6v4h6"/>
 @elseif($name === 'receipt')<path stroke-linecap="round" stroke-linejoin="round" d="M5.25 3.75h13.5v16.5l-2.7-1.5-2.7 1.5-2.7-1.5-2.7 1.5-2.7-1.5V3.75Z"/><path stroke-linecap="round" d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>
 @elseif($name === 'plus')<path stroke-linecap="round" d="M12 5v14M5 12h14"/>
 @elseif($name === 'user')<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"/>

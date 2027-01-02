@@ -3,13 +3,20 @@
 @section('title', __('Dashboard'))
 @section('content')
 <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8">
-    <div><p class="text-sm text-slate-500">{{ now()->translatedFormat('l, d F Y') }}</p><h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 mt-1">{{ __('Good to see you,') }} {{ Str::before(auth()->user()->name, ' ') }}.</h1><p class="text-slate-500 mt-2">{{ __('Here\'s a clear view of your spending.') }}</p></div>
-    <a href="{{ route('expenses.create') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-950 text-white px-5 py-3 font-bold shadow-lg hover:bg-indigo-700 transition">@include('partials.icon',['name'=>'plus','class'=>'w-5 h-5']) {{ __('Add expense') }}</a>
+    <div><p class="text-sm text-slate-500">{{ now()->translatedFormat('l, d F Y') }}</p><h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 mt-1">{{ __('Good to see you,') }} {{ Str::before(auth()->user()->name, ' ') }}.</h1><p class="text-slate-500 mt-2">{{ __('All-time totals') }}</p></div>
+    <div class="grid grid-cols-2 gap-2 md:flex md:flex-wrap">
+    <a href="{{ route('incomes.create') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-700 text-white px-2 sm:px-5 py-3 text-sm font-bold shadow-lg hover:bg-indigo-700 transition">@include('partials.icon',['name'=>'plus','class'=>'w-5 h-5']) {{ __('Add income') }}</a>
+    <a href="{{ route('expenses.create') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-950 text-white px-2 sm:px-5 py-3 text-sm font-bold shadow-lg hover:bg-indigo-700 transition">@include('partials.icon',['name'=>'plus','class'=>'w-5 h-5']) {{ __('Add expense') }}</a>
+    </div>
 </div>
-<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-7">
-    <div class="rounded-3xl bg-slate-950 text-white p-6 shadow-soft"><p class="text-sm text-slate-400 font-medium">{{ __('This month') }}</p><p class="text-3xl font-bold mt-3">₹{{ number_format($monthTotal,2) }}</p><p class="text-xs text-slate-500 mt-2">{{ __($monthCount === 1 ? ':count expense recorded' : ':count expenses recorded', ['count' => $monthCount]) }}</p></div>
-    <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-soft"><p class="text-sm text-slate-500 font-medium">{{ __('All-time spending') }}</p><p class="text-3xl font-bold mt-3 text-slate-950">₹{{ number_format($allTotal,2) }}</p><p class="text-xs text-slate-400 mt-2">{{ __('Across all recorded expenses') }}</p></div>
-    <div class="rounded-3xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white p-6 shadow-soft sm:col-span-2 xl:col-span-1"><p class="text-sm text-white/70 font-medium">{{ __('Quick action') }}</p><a href="{{ route('expenses.index') }}" class="flex items-center justify-between mt-3"><span class="text-xl font-bold">{{ __('View expense history') }}</span>@include('partials.icon',['name'=>'arrow','class'=>'w-6 h-6'])</a><p class="text-xs text-white/70 mt-3">{{ __('Search, filter and manage every entry.') }}</p></div>
+@include('partials.totals')
+<div class="grid sm:grid-cols-2 gap-3 mb-6">
+    @foreach([['incomes.index', 'Income', $monthIncome], ['expenses.index', 'Expenses', $monthExpenses]] as [$target, $label, $summary])
+        <a href="{{ route($target, $period) }}" class="flex items-center justify-between flex-wrap gap-2 rounded-2xl bg-white border border-slate-200 px-5 py-4 hover:border-indigo-400">
+            <span class="font-semibold text-sm">{{ __($label) }} · {{ __('This month') }} ({{ $summary->entries }})</span>
+            <strong class="font-bold text-lg tabular-nums">₹{{ number_format($summary->total ?? 0, 2) }}</strong>
+        </a>
+    @endforeach
 </div>
 <div class="bg-white rounded-3xl border border-slate-200 shadow-soft overflow-hidden">
     <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between"><div><h2 class="font-bold text-lg">{{ __('Recent expenses') }}</h2><p class="text-xs text-slate-400 mt-1">{{ __('Your latest spending activity') }}</p></div><a href="{{ route('expenses.index') }}" class="text-sm font-bold text-indigo-600">{{ __('View all') }}</a></div>

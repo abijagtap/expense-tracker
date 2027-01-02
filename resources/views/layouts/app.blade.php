@@ -39,8 +39,9 @@
                 @php
                     $nav = [
                         ['dashboard', 'Dashboard', 'grid'],
+                        ['incomes.index', 'Income', 'income'],
                         ['expenses.index', 'Expenses', 'receipt'],
-                        ['expenses.create', 'Add Expense', 'plus'],
+                        ['balance', 'Balance', 'balance'],
                         ['profile.edit', 'Profile', 'user'],
                     ];
                 @endphp
@@ -102,7 +103,7 @@
                 @endif
                 @yield('content')
             </div>
-            <nav class="lg:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 bg-white border-t border-slate-200 shadow-soft"
+            <nav class="lg:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 bg-white border-t border-slate-200 shadow-soft"
                  style="padding-bottom:env(safe-area-inset-bottom)">
                 @foreach($nav as [$route, $label, $icon])
                     <a href="{{ route($route) }}" @if(request()->routeIs($route)) aria-current="page" @endif
