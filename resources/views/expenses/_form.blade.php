@@ -2,8 +2,8 @@
 <div class="grid md:grid-cols-2 gap-5">
     <div><label class="field-label">{{ __('Expense date') }} <span>*</span></label><input type="date" name="expense_date" value="{{ old('expense_date', isset($expense) ? $expense->expense_date->format('Y-m-d') : now()->format('Y-m-d')) }}" required class="field"></div>
     <div><label class="field-label">{{ __('Item / description') }} <span>*</span></label><input name="item" value="{{ old('item', $expense->item ?? '') }}" required maxlength="150" class="field" placeholder="{{ __('Groceries, lunch, cab...') }}"></div>
-    <div><label class="field-label">{{ __('Amount (₹)') }} <span>*</span></label><input type="number" name="price" value="{{ old('price', $expense->price ?? '') }}" min="0.01" step="0.01" required class="field" placeholder="0.00"></div>
-    <div><label class="field-label">{{ __('Category') }}</label><input name="category" value="{{ old('category', $expense->category ?? '') }}" maxlength="80" class="field" placeholder="{{ __('Food, Travel, Bills...') }}"></div>
+    <div><label class="field-label">{{ __('Amount (₹)') }} <span>*</span></label><input type="text" inputmode="decimal" name="price" value="{{ old('price', $expense->price ?? '') }}" required class="field" placeholder="0.00"></div>
+    @include('partials.category', ['type' => 'expenses', 'selected' => $expense->category ?? ''])
     <div><label class="field-label">{{ __('Payment method') }}</label><select name="payment_method" class="field"><option value="">{{ __('Select payment method') }}</option>@foreach(['cash'=>'Cash','upi'=>'UPI','card'=>'Card','debit_card'=>'Debit Card','credit_card'=>'Credit Card','bank_transfer'=>'Bank Transfer','other'=>'Other'] as $key=>$label)<option value="{{ $key }}" @selected(old('payment_method',$expense->payment_method ?? '')===$key)>{{ __($label) }}</option>@endforeach</select></div>
     <div class="md:col-span-2"><label class="field-label">{{ __('Notes') }}</label><textarea name="notes" rows="4" maxlength="1000" class="field resize-none" placeholder="{{ __('Optional details...') }}">{{ old('notes', $expense->notes ?? '') }}</textarea></div>
 </div>

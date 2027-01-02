@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Expense;
+use App\Support\TableExport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,6 +24,17 @@ class ExpenseController extends Controller
         if ($request->filled('category')) $query->where('category', $request->category);
         if ($request->filled('from')) $query->whereDate('expense_date', '>=', $request->from);
         if ($request->filled('to')) $query->whereDate('expense_date', '<=', $request->to);
+
+        if ($request->filled('export')) {
+            return TableExport::download($request->query('export'), 'expenses',
+                ['Date', 'Item', 'Category', 'Payment', 'Amount', 'Notes'],
+                $query->cursor()->map(fn ($row) => [
+                    $row->expense_date->toDateString(), $row->item, $row->category,
+                    $row->payment_method ? __(ucwords(str_replace('_', ' ', $row->payment_method))) : '',
+                    (float) $row->price, $row->notes,
+                ])
+            );
+        }
 
         $filteredTotal = (clone $query)->sum('price');
         $expenses = $query->paginate(10)->withQueryString();
@@ -63,11 +75,17 @@ class ExpenseController extends Controller
 
     private function validated(Request $request): array
     {
+        if (is_string($request->price)) {
+            $request->merge(['price' => strtr($request->price, array_combine(
+                mb_str_split('०१२३४५६७८९'), str_split('0123456789')
+            ))]);
+        }
+
         return $request->validate([
             'expense_date' => ['required', 'date'],
             'item' => ['required', 'string', 'max:150'],
             'category' => ['nullable', 'string', 'max:80'],
-            'price' => ['required', 'numeric', 'min:0.01', 'max:9999999999.99'],
+            'price' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:9999999999.99'],
             'payment_method' => ['nullable', 'in:cash,upi,card,debit_card,credit_card,bank_transfer,other'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
